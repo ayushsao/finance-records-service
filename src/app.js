@@ -2,12 +2,14 @@ const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');
 const compression = require('compression');
+const swaggerUi = require('swagger-ui-express');
 
 // importing route files
 const authRoutes = require('./routes/auth.routes');
 const usersRoutes = require('./routes/users.routes');
 const recordsRoutes = require('./routes/records.routes');
 const dashboardRoutes = require('./routes/dashboard.routes');
+const swaggerSpec = require('./config/swagger');
 const { errorHandler, notFoundHandler } = require('./middleware/errorHandler');
 const { apiLimiter, authLimiter } = require('./middleware/rateLimiter');
 const requestLogger = require('./middleware/requestLogger');
@@ -46,6 +48,16 @@ app.get('/health', function(req, res) {
 app.get('/', function(req, res) {
   res.status(200).json({ status: 'ok', service: 'finance-backend-node' });
 });
+
+// OpenAPI/Swagger endpoints
+app.get('/api-docs.json', function(req, res) {
+  res.setHeader('Content-Type', 'application/json');
+  res.status(200).send(swaggerSpec);
+});
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec, {
+  explorer: true,
+  customSiteTitle: 'Finance Records Service API Docs'
+}));
 
 // mount routes with rate limiting
 app.use('/auth', authLimiter, authRoutes);

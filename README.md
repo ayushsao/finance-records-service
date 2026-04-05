@@ -26,6 +26,7 @@ Server runs on `http://localhost:4000`
 - MongoDB with Mongoose
 - JWT for auth
 - Zod for validation
+- Swagger (OpenAPI) for API docs
 - Jest for testing
 
 ## Folder Structure
@@ -65,6 +66,10 @@ Query params for listing: `type`, `category`, `startDate`, `endDate`, `skip`, `l
 ### Dashboard
 - `GET /dashboard/summary` - financial summary (all roles)
 - `GET /health` - server health check
+
+### API Docs
+- `GET /api-docs` - interactive Swagger UI
+- `GET /api-docs.json` - OpenAPI JSON spec
 
 ## Roles & Permissions
 
